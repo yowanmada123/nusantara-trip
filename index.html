@@ -1,0 +1,237 @@
+<!DOCTYPE html><html lang="id"><head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>NusantaraTrip – Wisata Indonesia Terbaik</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link rel="stylesheet" href="assets/css/style.css"/>
+</head><body>
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">Nusantara<span>Trip</span></a>
+    <ul class="nav-links">
+      <li><a href="destinations.html" class="active">Destinasi</a></li>
+      <li><a href="packages.html">Paket Wisata</a></li>
+      <li><a href="booking.html">Booking</a></li>
+      <li><a href="about.html">Tentang</a></li>
+      <li><a href="contact.html">Kontak</a></li>
+    </ul>
+    <div style="display:flex;gap:10px;align-items:center">
+      <a href="booking.html" class="btn-primary"><i class="fas fa-plane"></i> Pesan Sekarang</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section style="position:relative;height:640px;display:flex;align-items:center;background:linear-gradient(135deg,rgba(12,20,69,.82) 0%,rgba(13,148,136,.55) 100%),url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=1800&q=85') center/cover">
+  <div class="container">
+    <div style="max-width:600px">
+      <div style="display:inline-block;background:rgba(245,158,11,.15);border:1.5px solid rgba(245,158,11,.4);color:#f59e0b;padding:5px 16px;border-radius:20px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:18px">🇮🇩 Jelajahi Keindahan Nusantara</div>
+      <h1 style="font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800;color:#fff;line-height:1.15;margin-bottom:16px">Temukan <span style="color:#f59e0b">Surga</span><br>di Bumi Pertiwi</h1>
+      <p style="color:rgba(255,255,255,.78);font-size:.95rem;line-height:1.75;margin-bottom:28px">NusantaraTrip menghadirkan pengalaman wisata terbaik ke 500+ destinasi eksotis Indonesia. Dari Raja Ampat hingga Sabang, kami siap membawa Anda.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a href="destinations.html" class="btn-primary"><i class="fas fa-compass"></i> Jelajahi Destinasi</a>
+        <a href="packages.html" class="btn-ghost"><i class="fas fa-suitcase"></i> Lihat Paket</a>
+      </div>
+    </div>
+  </div>
+  <!-- Search overlay -->
+  <div style="position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:90%;max-width:800px;background:#fff;border-radius:16px 16px 0 0;padding:20px 24px;box-shadow:0 -8px 32px rgba(0,0,0,.15)">
+    <div style="display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;align-items:end">
+      <div><div style="font-size:.7rem;font-weight:700;text-transform:uppercase;color:#94a3b8;margin-bottom:4px">Destinasi</div>
+        <input type="text" placeholder="🔍 Cari destinasi impian..." style="width:100%;border:1.5px solid #e2e8f0;border-radius:8px;padding:10px 13px;font-size:.86rem;font-family:'Poppins',sans-serif;outline:none"/></div>
+      <div><div style="font-size:.7rem;font-weight:700;text-transform:uppercase;color:#94a3b8;margin-bottom:4px">Tanggal</div>
+        <input type="date" style="width:100%;border:1.5px solid #e2e8f0;border-radius:8px;padding:10px 12px;font-size:.84rem;font-family:'Poppins',sans-serif;outline:none"/></div>
+      <div><div style="font-size:.7rem;font-weight:700;text-transform:uppercase;color:#94a3b8;margin-bottom:4px">Peserta</div>
+        <select style="width:100%;border:1.5px solid #e2e8f0;border-radius:8px;padding:10px 12px;font-size:.84rem;font-family:'Poppins',sans-serif;outline:none">
+          <option>1 Orang</option><option>2 Orang</option><option>3-5 Orang</option><option>6-10 Orang</option><option>10+ Orang</option>
+        </select></div>
+      <button onclick="showToast('🔍 Mencari destinasi...','info')" style="background:var(--teal);color:#fff;border:none;padding:12px 24px;border-radius:10px;font-weight:700;font-size:.88rem;white-space:nowrap">Cari</button>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stat-strip" style="padding-top:56px">
+  <div class="container">
+    <div class="stat-strip-inner">
+      <div class="strip-stat"><div class="strip-n">500+</div><div class="strip-l">Destinasi Wisata</div></div>
+      <div class="strip-stat"><div class="strip-n">48K+</div><div class="strip-l">Traveler Puas</div></div>
+      <div class="strip-stat"><div class="strip-n">200+</div><div class="strip-l">Paket Perjalanan</div></div>
+      <div class="strip-stat"><div class="strip-n">4.9★</div><div class="strip-l">Rating Google</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="section bg-white">
+  <div class="container">
+    <div class="sec-header centered">
+      <h2 class="sec-title">Jelajahi Berdasarkan Kategori</h2>
+      <p class="sec-sub">Temukan pengalaman yang sesuai dengan selera petualangan Anda</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:14px" id="catGrid"></div>
+  </div>
+</section>
+
+<!-- POPULAR DESTINATIONS -->
+<section class="section bg-light">
+  <div class="container">
+    <div class="sec-header flex-between">
+      <div><h2 class="sec-title">Destinasi Terpopuler</h2><p class="sec-sub">Pilihan favorit para traveler Indonesia</p></div>
+      <a href="destinations.html" class="btn-link">Lihat Semua <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="dest-grid" id="destGrid"></div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="section bg-white">
+  <div class="container">
+    <div class="sec-header flex-between">
+      <div><h2 class="sec-title">Paket Wisata Terbaik</h2><p class="sec-sub">Sudah termasuk hotel, transportasi, dan pemandu</p></div>
+      <a href="packages.html" class="btn-link">Semua Paket <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px" id="pkgGrid"></div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section style="background:linear-gradient(135deg,var(--dark),#0d2a6b);padding:72px 0">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:44px">
+      <h2 style="font-size:clamp(1.5rem,2.5vw,2rem);font-weight:800;color:#fff;margin-bottom:8px">Kenapa Pilih NusantaraTrip?</h2>
+      <p style="color:rgba(255,255,255,.6);font-size:.9rem">Ribuan traveler sudah mempercayai kami</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px" id="whyGrid"></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section bg-white">
+  <div class="container">
+    <div class="sec-header centered">
+      <h2 class="sec-title">Kata Mereka</h2>
+      <p class="sec-sub">Pengalaman nyata dari traveler NusantaraTrip</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"Paket Raja Ampat luar biasa! Semua terorganisir dengan baik, pemandunya ramah dan profesional. Best trip in my life!"</p><div class="testi-user"><img src="https://i.pravatar.cc/42?img=1" alt=""/><div><strong style="font-size:.86rem">Andi Wijaya</strong><span style="font-size:.74rem;color:#94a3b8;display:block">Jakarta • Mei 2026</span></div></div></div>
+      <div class="testi-card" style="border-color:var(--teal);background:linear-gradient(135deg,rgba(13,148,136,.03),#fff)"><div class="testi-stars">★★★★★</div><p class="testi-text">"Baru pertama ke Bali tapi nggak nyasar karena guide-nya sabar banget. Harganya juga sangat worth it. Sudah rekomendasikan ke semua teman!"</p><div class="testi-user"><img src="https://i.pravatar.cc/42?img=9" alt=""/><div><strong style="font-size:.86rem">Rina Mustika</strong><span style="font-size:.74rem;color:#94a3b8;display:block">Surabaya • April 2026</span></div></div></div>
+      <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"Paket honeymoon ke Lombok kami sempurna. Hotel yang dipilihkan bagus, makan malam di tepi pantai, snorkeling Gili... kenangan indah selamanya!"</p><div class="testi-user"><img src="https://i.pravatar.cc/42?img=5" alt=""/><div><strong style="font-size:.86rem">Dimas & Sari</strong><span style="font-size:.74rem;color:#94a3b8;display:block">Bandung • Maret 2026</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="background:linear-gradient(135deg,var(--teal),#0d2a6b);padding:64px 0;text-align:center">
+  <div class="container">
+    <h2 style="font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;color:#fff;margin-bottom:12px">Siap Menjelajahi Nusantara?</h2>
+    <p style="color:rgba(255,255,255,.8);margin-bottom:28px;font-size:.92rem">Konsultasikan perjalanan impian Anda gratis dengan travel consultant kami</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+      <a href="packages.html" class="btn-ghost">Lihat Semua Paket</a>
+      <a href="contact.html" style="background:#fff;color:var(--teal);border:none;padding:13px 28px;border-radius:30px;font-size:.9rem;font-weight:700;display:inline-flex;align-items:center;gap:8px"><i class="fas fa-whatsapp"></i> Chat WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="logo" style="color:#fff;margin-bottom:12px">Nusantara<span style="color:var(--teal)">Trip</span></div>
+        <p style="font-size:.82rem;line-height:1.7;margin-bottom:12px">Platform wisata Indonesia terpercaya sejak 2018. Mendukung pariwisata lokal dan pemberdayaan komunitas adat.</p>
+        <div class="socials"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-facebook"></i></a><a href="#"><i class="fab fa-tiktok"></i></a><a href="#"><i class="fab fa-youtube"></i></a></div>
+      </div>
+      <div class="footer-col"><h5>Destinasi</h5><ul>
+        <li><a href="destinations.html?cat=bahari">Wisata Bahari</a></li>
+        <li><a href="destinations.html?cat=budaya">Wisata Budaya</a></li>
+        <li><a href="destinations.html?cat=petualangan">Petualangan</a></li>
+        <li><a href="destinations.html?cat=alam">Alam & Eco</a></li>
+      </ul></div>
+      <div class="footer-col"><h5>Paket</h5><ul>
+        <li><a href="packages.html">Semua Paket</a></li>
+        <li><a href="packages.html?type=premium">Premium</a></li>
+        <li><a href="packages.html?type=budget">Budget Friendly</a></li>
+        <li><a href="packages.html?type=honeymoon">Honeymoon</a></li>
+      </ul></div>
+      <div class="footer-col"><h5>Info</h5><ul>
+        <li><a href="about.html">Tentang Kami</a></li>
+        <li><a href="contact.html">Kontak</a></li>
+        <li><a href="#">Blog Perjalanan</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 NusantaraTrip. Bangga Produk Wisata Indonesia 🇮🇩</p><p style="font-size:.76rem;color:rgba(255,255,255,.3)">Lisensi Usaha Perjalanan: SIUP-2018-04521</p></div>
+  </div>
+</footer>
+
+<div class="toast-c" id="toastC"></div>
+<script src="assets/js/data.js"></script>
+<script>
+// Render Categories
+const categories = [
+  ['fas fa-water','Bahari','145 destinasi','rgba(6,182,212,.1)','#06b6d4','bahari'],
+  ['fas fa-mountain','Petualangan','89 destinasi','rgba(245,158,11,.1)','#f59e0b','petualangan'],
+  ['fas fa-torii-gate','Budaya','120 destinasi','rgba(139,92,246,.1)','#8b5cf6','budaya'],
+  ['fas fa-tree','Alam & Eco','76 destinasi','rgba(16,185,129,.1)','#10b981','alam'],
+  ['fas fa-utensils','Kuliner','44 destinasi','rgba(239,68,68,.1)','#ef4444','kuliner']
+];
+document.getElementById('catGrid').innerHTML = categories.map(([ic,l,c,bg,col,cat])=>`
+  <a href="destinations.html?cat=${cat}" style="text-align:center;background:${bg};border-radius:14px;padding:22px 16px;transition:all .25s;display:block;text-decoration:none;color:inherit" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform=''">
+    <i class="${ic}" style="font-size:1.6rem;color:${col};margin-bottom:10px;display:block"></i>
+    <div style="font-size:.88rem;font-weight:700;color:#1e293b;margin-bottom:3px">${l}</div>
+    <div style="font-size:.72rem;color:#94a3b8">${c}</div>
+  </a>
+`).join('');
+
+// Render Why Us
+const whyUs = [
+  ['fas fa-shield-check','Perjalanan Aman','Semua mitra kami tersertifikasi dan terasuransi'],
+  ['fas fa-headset','Support 24/7','Tim siap membantu Anda kapanpun dan dimanapun'],
+  ['fas fa-tag','Harga Terjangkau','Garansi harga terbaik atau kami kembalikan selisihnya'],
+  ['fas fa-user-tie','Pemandu Berpengalaman','Guide lokal bersertifikat yang hafal setiap sudut destinasi']
+];
+document.getElementById('whyGrid').innerHTML = whyUs.map(([ic,t,d])=>`
+  <div style="text-align:center;padding:28px 20px">
+    <div style="width:56px;height:56px;border-radius:16px;background:rgba(13,148,136,.2);display:flex;align-items:center;justify-content:center;margin:0 auto 16px">
+      <i class="${ic}" style="color:var(--teal);font-size:1.3rem"></i>
+    </div>
+    <div style="font-size:.92rem;font-weight:700;color:#fff;margin-bottom:7px">${t}</div>
+    <div style="font-size:.79rem;color:rgba(255,255,255,.5);line-height:1.6">${d}</div>
+  </div>
+`).join('');
+
+// Render Destinations
+  <div class="dest-card">
+    <div class="dest-img">
+      <img src="${d.img}" alt="${d.name}" loading="lazy"/>
+      ${d.badge?`<span class="dest-badge">${d.badge}</span>`:''}
+      <span class="dest-rating"><i class="fas fa-star" style="color:#f59e0b;font-size:.65rem"></i> ${d.rating} (${d.reviews})</span>
+    </div>
+    <div class="dest-info">
+      <div class="dest-loc"><i class="fas fa-map-marker-alt"></i> ${d.loc}</div>
+      <div class="dest-name">${d.name}</div>
+      <div class="dest-desc">${d.desc}</div>
+      <div class="dest-footer">
+        <div class="dest-price">${fmtPrice(d.price)} <span>/orang</span></div>
+        <a href="destination-detail.html?id=${d.id}" style="background:var(--teal);color:#fff;border:none;padding:7px 16px;border-radius:20px;font-size:.76rem;font-weight:600;display:inline-block">Lihat</a>
+      </div>
+    </div>
+  </div>
+`).join('');
+
+document.getElementById('pkgGrid').innerHTML = PACKAGES.slice(0,6).map(p=>`
+  <div class="pkg-card">
+    <div class="pkg-img"><img src="${p.img}" alt="${p.name}" loading="lazy"/></div>
+    <div class="pkg-info">
+      <div class="pkg-tag">${p.type}</div>
+      <div class="pkg-name">${p.name}</div>
+      <div style="font-size:.75rem;color:#94a3b8;margin-bottom:6px"><i class="fas fa-map-marker-alt" style="color:var(--teal);margin-right:3px"></i>${p.dest} · ${p.days}H${p.nights}M</div>
+      <div class="pkg-features">${p.features.slice(0,3).map(f=>`<div class="pkg-feat"><i class="fas fa-check-circle"></i>${f}</div>`).join('')}</div>
+      <div class="pkg-price-row">
+        <div><div class="pkg-price">${fmtPrice(p.price)}</div><div style="font-size:.68rem;color:#94a3b8">/orang</div></div>
+        <a href="booking.html?pkg=${p.id}" style="background:var(--teal);color:#fff;border:none;padding:8px 16px;border-radius:20px;font-size:.76rem;font-weight:700;display:inline-block">Pesan</a>
+      </div>
+    </div>
+  </div>
+`).join('');
+</script>
+</body></html>

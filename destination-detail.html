@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="id"><head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Detail Destinasi - NusantaraTrip</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link rel="stylesheet" href="assets/css/style.css"/>
+</head><body>
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">Nusantara<span>Trip</span></a>
+    <ul class="nav-links">
+      <li><a href="destinations.html" class="active">Destinasi</a></li>
+      <li><a href="packages.html">Paket Wisata</a></li>
+      <li><a href="booking.html">Booking</a></li>
+      <li><a href="about.html">Tentang</a></li>
+      <li><a href="contact.html">Kontak</a></li>
+    </ul>
+    <div style="display:flex;gap:10px;align-items:center">
+      <a href="booking.html" class="btn-primary"><i class="fas fa-plane"></i> Pesan Sekarang</a>
+    </div>
+  </div>
+</nav>
+
+<section class="section bg-white">
+  <div class="container">
+    <div id="detailContent"></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="logo" style="color:#fff;margin-bottom:12px">Nusantara<span style="color:var(--teal)">Trip</span></div>
+        <p style="font-size:.82rem;line-height:1.7;margin-bottom:12px">Platform wisata Indonesia terpercaya sejak 2018.</p>
+        <div class="socials"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-facebook"></i></a><a href="#"><i class="fab fa-tiktok"></i></a><a href="#"><i class="fab fa-youtube"></i></a></div>
+      </div>
+      <div class="footer-col"><h5>Destinasi</h5><ul>
+        <li><a href="destinations.html">Semua Destinasi</a></li>
+        <li><a href="#">Wisata Bahari</a></li>
+        <li><a href="#">Wisata Budaya</a></li>
+      </ul></div>
+      <div class="footer-col"><h5>Paket</h5><ul>
+        <li><a href="packages.html">Semua Paket</a></li>
+        <li><a href="packages.html">Premium</a></li>
+        <li><a href="packages.html">Budget</a></li>
+      </ul></div>
+      <div class="footer-col"><h5>Info</h5><ul>
+        <li><a href="about.html">Tentang Kami</a></li>
+        <li><a href="contact.html">Kontak</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 NusantaraTrip. Bangga Produk Wisata Indonesia 🇮🇩</p></div>
+  </div>
+</section>
+
+<div class="toast-c" id="toastC"></div>
+<script src="assets/js/data.js"></script>
+<script>
+const urlParams = new URLSearchParams(window.location.search);
+const destId = urlParams.get('id');
+
+if(destId) {
+  const dest = DESTINATIONS.find(d => d.id == destId);
+  if(dest) {
+    document.title = `${dest.name} - NusantaraTrip`;
+    document.getElementById('detailContent').innerHTML = `
+      <div style="margin-bottom:28px">
+        <a href="destinations.html" style="color:var(--teal);font-size:.85rem;margin-bottom:12px;display:inline-flex;align-items:center;gap:6px">
+          <i class="fas fa-arrow-left"></i> Kembali ke Destinasi
+        </a>
+      </div>
+      
+      <div class="detail-gallery">
+        <div class="detail-main">
+          <img src="${dest.img}" alt="${dest.name}"/>
+        </div>
+        <div class="detail-thumb">
+          <img src="${dest.img}" alt="Thumb 1" style="cursor:pointer" onclick="alert('Galeri lengkap tersedia')"/>
+        </div>
+        <div class="detail-thumb">
+          <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=300&q=80" alt="Thumb 2"/>
+        </div>
+      </div>
+
+      <div class="detail-info">
+        <div class="detail-title">${dest.name}</div>
+        <div class="detail-meta">
+          <div class="detail-meta-item"><i class="fas fa-map-marker-alt"></i> ${dest.loc}</div>
+          <div class="detail-meta-item"><i class="fas fa-star"></i> ${dest.rating} (${dest.reviews} ulasan)</div>
+          <div class="detail-meta-item"><i class="fas fa-clock"></i> ${dest.duration}</div>
+          <div class="detail-meta-item"><i class="fas fa-tag"></i> ${dest.category}</div>
+        </div>
+
+        <h3 style="margin-bottom:12px;color:var(--dark)">Deskripsi</h3>
+        <p style="line-height:1.8;margin-bottom:24px;color:#555">${dest.desc}</p>
+
+        <h3 style="margin-bottom:12px;color:var(--dark)">Harga & Booking</h3>
+        <div style="background:#f8fafc;border-radius:10px;padding:16px;margin-bottom:20px;border:1px solid #e2e8f0">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+            <div>
+              <div style="font-size:.85rem;color:#94a3b8;margin-bottom:4px">Harga per Orang</div>
+              <div style="font-size:1.6rem;font-weight:800;color:var(--teal)">${fmtPrice(dest.price)}</div>
+            </div>
+            <a href="booking.html" class="btn-primary" style="padding:12px 28px">
+              <i class="fas fa-check"></i> Pesan Sekarang
+            </a>
+          </div>
+        </div>
+
+        <h3 style="margin-bottom:12px;color:var(--dark)">Highlights</h3>
+        <ul style="list-style:none;padding:0;margin-bottom:24px">
+          <li style="padding:8px 0;display:flex;align-items:center;gap:10px"><i class="fas fa-check-circle" style="color:var(--teal)"></i> Pemandangan alam yang spektakuler</li>
+          <li style="padding:8px 0;display:flex;align-items:center;gap:10px"><i class="fas fa-check-circle" style="color:var(--teal)"></i> Aktivitas seru dan edukatif</li>
+          <li style="padding:8px 0;display:flex;align-items:center;gap:10px"><i class="fas fa-check-circle" style="color:var(--teal)"></i> Akomodasi nyaman dan berkualitas</li>
+          <li style="padding:8px 0;display:flex;align-items:center;gap:10px"><i class="fas fa-check-circle" style="color:var(--teal)"></i> Pemandu wisata berpengalaman</li>
+          <li style="padding:8px 0;display:flex;align-items:center;gap:10px"><i class="fas fa-check-circle" style="color:var(--teal)"></i> Makanan lezat dan autentik</li>
+        </ul>
+
+        <div style="background:#f8fafc;border-radius:10px;padding:16px;border-left:4px solid var(--teal)">
+          <strong>Info Penting</strong>
+          <p style="font-size:.85rem;margin-top:8px;color:#555">Destinasi ini cocok untuk semua kalangan. Kunjungan terbaik di musim ${Math.random() > 0.5 ? 'kemarau' : 'hujan'}. Pastikan Anda dalam kondisi fisik yang baik untuk beberapa aktivitas yang menantang.</p>
+        </div>
+      </div>
+    `;
+  } else {
+    document.getElementById('detailContent').innerHTML = '<p style="text-align:center;color:#94a3b8">Destinasi tidak ditemukan</p>';
+  }
+} else {
+  document.getElementById('detailContent').innerHTML = '<p style="text-align:center;color:#94a3b8">Destinasi tidak ditemukan</p>';
+}
+</script>
+</body></html>

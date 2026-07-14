@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="id"><head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Destinasi Wisata - NusantaraTrip</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link rel="stylesheet" href="assets/css/style.css"/>
+</head><body>
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">Nusantara<span>Trip</span></a>
+    <ul class="nav-links">
+      <li><a href="destinations.html" class="active">Destinasi</a></li>
+      <li><a href="packages.html">Paket Wisata</a></li>
+      <li><a href="booking.html">Booking</a></li>
+      <li><a href="about.html">Tentang</a></li>
+      <li><a href="contact.html">Kontak</a></li>
+    </ul>
+    <div style="display:flex;gap:10px;align-items:center">
+      <a href="booking.html" class="btn-primary"><i class="fas fa-plane"></i> Pesan Sekarang</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div style="padding:40px 0">
+    <h1>Destinasi Wisata</h1>
+    <p>Jelajahi 500+ destinasi eksotis Indonesia</p>
+    <div class="breadcrumb">
+      <a href="index.html">Beranda</a>
+      <i class="fas fa-chevron-right"></i>
+      <span>Destinasi</span>
+    </div>
+  </div>
+</div>
+
+<section class="section bg-white">
+  <div class="container">
+    <div class="filter-bar">
+      <select onchange="filterDestinations()">
+        <option value="">Semua Kategori</option>
+        <option value="bahari">Bahari</option>
+        <option value="petualangan">Petualangan</option>
+        <option value="budaya">Budaya</option>
+        <option value="alam">Alam & Eco</option>
+        <option value="kuliner">Kuliner</option>
+      </select>
+      <input type="text" placeholder="Cari destinasi..." onkeyup="filterDestinations()" id="searchInput" style="flex:1;max-width:300px"/>
+      <select onchange="sortDestinations()">
+        <option value="">Urutkan: Default</option>
+        <option value="price-asc">Harga: Termurah</option>
+        <option value="price-desc">Harga: Termahal</option>
+        <option value="rating">Rating Tinggi</option>
+      </select>
+    </div>
+    <div class="dest-grid" id="destGrid"></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="logo" style="color:#fff;margin-bottom:12px">Nusantara<span style="color:var(--teal)">Trip</span></div>
+        <p style="font-size:.82rem;line-height:1.7;margin-bottom:12px">Platform wisata Indonesia terpercaya sejak 2018.</p>
+        <div class="socials"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-facebook"></i></a><a href="#"><i class="fab fa-tiktok"></i></a><a href="#"><i class="fab fa-youtube"></i></a></div>
+      </div>
+      <div class="footer-col"><h5>Destinasi</h5><ul>
+        <li><a href="#">Wisata Bahari</a></li>
+        <li><a href="#">Wisata Budaya</a></li>
+        <li><a href="#">Petualangan</a></li>
+        <li><a href="#">Alam & Eco</a></li>
+      </ul></div>
+      <div class="footer-col"><h5>Paket</h5><ul>
+        <li><a href="packages.html">Semua Paket</a></li>
+        <li><a href="packages.html">Premium</a></li>
+        <li><a href="packages.html">Budget</a></li>
+      </ul></div>
+      <div class="footer-col"><h5>Info</h5><ul>
+        <li><a href="about.html">Tentang Kami</a></li>
+        <li><a href="contact.html">Kontak</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 NusantaraTrip. Bangga Produk Wisata Indonesia 🇮🇩</p></div>
+  </div>
+</footer>
+
+<div class="toast-c" id="toastC"></div>
+<script src="assets/js/data.js"></script>
+<script>
+let filteredDestinations = [...DESTINATIONS];
+
+function renderDestinations() {
+  document.getElementById('destGrid').innerHTML = filteredDestinations.map(d=>`
+    <div class="dest-card">
+      <div class="dest-img">
+        <img src="${d.img}" alt="${d.name}" loading="lazy"/>
+        ${d.badge?`<span class="dest-badge">${d.badge}</span>`:''}
+        <span class="dest-rating"><i class="fas fa-star" style="color:#f59e0b;font-size:.65rem"></i> ${d.rating}</span>
+      </div>
+      <div class="dest-info">
+        <div class="dest-loc"><i class="fas fa-map-marker-alt"></i> ${d.loc}</div>
+        <div class="dest-name">${d.name}</div>
+        <div class="dest-desc">${d.desc}</div>
+        <div class="dest-footer">
+          <div class="dest-price">${fmtPrice(d.price)}</div>
+          <a href="destination-detail.html?id=${d.id}" style="background:var(--teal);color:#fff;border:none;padding:7px 16px;border-radius:20px;font-size:.76rem;font-weight:600;display:inline-block">Lihat</a>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterDestinations() {
+  const category = document.querySelector('.filter-bar select').value;
+  const search = document.getElementById('searchInput').value.toLowerCase();
+  filteredDestinations = DESTINATIONS.filter(d => 
+    (category === '' || d.category === category) &&
+    (search === '' || d.name.toLowerCase().includes(search) || d.loc.toLowerCase().includes(search))
+  );
+  renderDestinations();
+}
+
+function sortDestinations() {
+  const sort = document.querySelectorAll('.filter-bar select')[2].value;
+  if(sort === 'price-asc') filteredDestinations.sort((a,b) => a.price - b.price);
+  else if(sort === 'price-desc') filteredDestinations.sort((a,b) => b.price - a.price);
+  else if(sort === 'rating') filteredDestinations.sort((a,b) => b.rating - a.rating);
+  renderDestinations();
+}
+
+renderDestinations();
+</script>
+</body></html>

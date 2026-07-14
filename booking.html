@@ -1,0 +1,154 @@
+<!DOCTYPE html><html lang="id"><head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Booking - NusantaraTrip</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link rel="stylesheet" href="assets/css/style.css"/>
+</head><body>
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">Nusantara<span>Trip</span></a>
+    <ul class="nav-links">
+      <li><a href="destinations.html">Destinasi</a></li>
+      <li><a href="packages.html">Paket Wisata</a></li>
+      <li><a href="booking.html" class="active">Booking</a></li>
+      <li><a href="about.html">Tentang</a></li>
+      <li><a href="contact.html">Kontak</a></li>
+    </ul>
+    <div style="display:flex;gap:10px;align-items:center">
+      <a href="booking.html" class="btn-primary"><i class="fas fa-plane"></i> Pesan Sekarang</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div style="padding:40px 0">
+    <h1>Pemesanan Paket</h1>
+    <p>Pesan paket wisata impian Anda sekarang</p>
+    <div class="breadcrumb">
+      <a href="index.html">Beranda</a>
+      <i class="fas fa-chevron-right"></i>
+      <span>Booking</span>
+    </div>
+  </div>
+</div>
+
+<section class="section bg-white">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:2fr 1fr;gap:32px">
+      <div>
+        <div class="booking-form">
+          <h3>Data Pemesan</h3>
+          <form onsubmit="submitBooking(event)">
+            <div class="input-group">
+              <label>Nama Lengkap</label>
+              <input type="text" required placeholder="Nama Anda"/>
+            </div>
+            <div class="input-group">
+              <label>Email</label>
+              <input type="email" required placeholder="email@example.com"/>
+            </div>
+            <div class="input-group">
+              <label>No. Telepon</label>
+              <input type="tel" required placeholder="0812xxxxxxxx"/>
+            </div>
+            <div class="input-group">
+              <label>Alamat</label>
+              <input type="text" required placeholder="Alamat lengkap Anda"/>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <div class="input-group">
+                <label>Tanggal Keberangkatan</label>
+                <input type="date" required/>
+              </div>
+              <div class="input-group">
+                <label>Jumlah Peserta</label>
+                <input type="number" required min="1" placeholder="1"/>
+              </div>
+            </div>
+            <div class="input-group">
+              <label>Permintaan Khusus</label>
+              <textarea placeholder="Tulis permintaan atau pertanyaan Anda..." style="width:100%;border:1.5px solid #e2e8f0;border-radius:8px;padding:10px 12px;font-size:.86rem;font-family:var(--font);outline:none;resize:vertical;min-height:100px"></textarea>
+            </div>
+            <button type="submit" class="booking-submit">Lanjutkan Pemesanan</button>
+          </form>
+        </div>
+      </div>
+      <div>
+        <div style="background:#f8fafc;border-radius:14px;padding:20px;border:1px solid #e2e8f0;position:sticky;top:100px">
+          <h3 style="margin-bottom:16px">Ringkasan Pesanan</h3>
+          <div id="bookingSummary" style="font-size:.85rem;line-height:1.8">
+            <p style="color:#94a3b8">Pilih paket untuk melihat ringkasan</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="logo" style="color:#fff;margin-bottom:12px">Nusantara<span style="color:var(--teal)">Trip</span></div>
+        <p style="font-size:.82rem;line-height:1.7;margin-bottom:12px">Platform wisata Indonesia terpercaya sejak 2018.</p>
+        <div class="socials"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-facebook"></i></a><a href="#"><i class="fab fa-tiktok"></i></a><a href="#"><i class="fab fa-youtube"></i></a></div>
+      </div>
+      <div class="footer-col"><h5>Destinasi</h5><ul>
+        <li><a href="destinations.html">Semua Destinasi</a></li>
+        <li><a href="#">Wisata Bahari</a></li>
+        <li><a href="#">Wisata Budaya</a></li>
+      </ul></div>
+      <div class="footer-col"><h5>Paket</h5><ul>
+        <li><a href="packages.html">Semua Paket</a></li>
+        <li><a href="packages.html">Premium</a></li>
+        <li><a href="packages.html">Budget</a></li>
+      </ul></div>
+      <div class="footer-col"><h5>Info</h5><ul>
+        <li><a href="about.html">Tentang Kami</a></li>
+        <li><a href="contact.html">Kontak</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 NusantaraTrip. Bangga Produk Wisata Indonesia 🇮🇩</p></div>
+  </div>
+</footer>
+
+<div class="toast-c" id="toastC"></div>
+<script src="assets/js/data.js"></script>
+<script>
+const urlParams = new URLSearchParams(window.location.search);
+const pkgId = urlParams.get('pkg');
+
+if(pkgId) {
+  const pkg = PACKAGES.find(p => p.id == pkgId);
+  if(pkg) {
+    document.getElementById('bookingSummary').innerHTML = `
+      <div style="margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid #e2e8f0">
+        <strong>${pkg.name}</strong>
+        <div style="color:#94a3b8;font-size:.75rem;margin-top:4px">${pkg.dest}</div>
+      </div>
+      <div style="margin-bottom:8px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+          <span>Harga per orang</span>
+          <strong>${fmtPrice(pkg.price)}</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+          <span>Jumlah peserta</span>
+          <span id="sumQty">1 orang</span>
+        </div>
+      </div>
+      <div style="padding-top:16px;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;margin-top:16px">
+        <strong>Total</strong>
+        <strong style="color:var(--teal);font-size:1.1rem">${fmtPrice(pkg.price)}</strong>
+      </div>
+    `;
+  }
+}
+
+function submitBooking(e) {
+  e.preventDefault();
+  showToast('✓ Pemesanan berhasil! Kami akan menghubungi Anda segera.', 'success');
+  setTimeout(() => window.location.href = 'index.html', 2000);
+}
+</script>
+</body></html>

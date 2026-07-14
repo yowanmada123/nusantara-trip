@@ -1,0 +1,145 @@
+<!DOCTYPE html><html lang="id"><head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Kontak - NusantaraTrip</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link rel="stylesheet" href="assets/css/style.css"/>
+</head><body>
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">Nusantara<span>Trip</span></a>
+    <ul class="nav-links">
+      <li><a href="destinations.html">Destinasi</a></li>
+      <li><a href="packages.html">Paket Wisata</a></li>
+      <li><a href="booking.html">Booking</a></li>
+      <li><a href="about.html">Tentang</a></li>
+      <li><a href="contact.html" class="active">Kontak</a></li>
+    </ul>
+    <div style="display:flex;gap:10px;align-items:center">
+      <a href="booking.html" class="btn-primary"><i class="fas fa-plane"></i> Pesan Sekarang</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div style="padding:40px 0">
+    <h1>Hubungi Kami</h1>
+    <p>Tim kami siap membantu Anda 24/7</p>
+    <div class="breadcrumb">
+      <a href="index.html">Beranda</a>
+      <i class="fas fa-chevron-right"></i>
+      <span>Kontak</span>
+    </div>
+  </div>
+</div>
+
+<section class="section bg-white">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-bottom:40px">
+      <div>
+        <h2 style="margin-bottom:20px">Hubungi Kami</h2>
+        <form onsubmit="submitContact(event)" class="contact-form">
+          <div class="form-group">
+            <label class="form-label">Nama Anda</label>
+            <input type="text" class="form-control" required/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" required/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">No. Telepon</label>
+            <input type="tel" class="form-control" required/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Subjek</label>
+            <input type="text" class="form-control" required/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Pesan</label>
+            <textarea class="form-control" required style="resize:vertical;min-height:120px"></textarea>
+          </div>
+          <button type="submit" class="contact-submit">Kirim Pesan</button>
+        </form>
+      </div>
+      <div>
+        <h2 style="margin-bottom:20px">Informasi Kontak</h2>
+        <div style="margin-bottom:24px">
+          <h3 style="font-size:1.05rem;color:var(--dark);margin-bottom:8px"><i class="fas fa-phone" style="color:var(--teal);margin-right:8px"></i>Telepon</h3>
+          <p><a href="tel:+62212345678" style="color:var(--teal)">+62-21-2345678</a></p>
+          <p style="color:#94a3b8;font-size:.9rem">Senin - Jumat, 08:00 - 17:00</p>
+        </div>
+        <div style="margin-bottom:24px">
+          <h3 style="font-size:1.05rem;color:var(--dark);margin-bottom:8px"><i class="fas fa-envelope" style="color:var(--teal);margin-right:8px"></i>Email</h3>
+          <p><a href="mailto:info@nusantaratrip.com" style="color:var(--teal)">info@nusantaratrip.com</a></p>
+          <p style="color:#94a3b8;font-size:.9rem">Respon dalam 2 jam kerja</p>
+        </div>
+        <div style="margin-bottom:24px">
+          <h3 style="font-size:1.05rem;color:var(--dark);margin-bottom:8px"><i class="fas fa-map-marker-alt" style="color:var(--teal);margin-right:8px"></i>Alamat</h3>
+          <p>Jl. Sudirman No. 123<br>Jakarta Pusat, 12190<br>Indonesia</p>
+        </div>
+        <div>
+          <h3 style="font-size:1.05rem;color:var(--dark);margin-bottom:8px"><i class="fab fa-whatsapp" style="color:var(--teal);margin-right:8px"></i>WhatsApp</h3>
+          <p><a href="https://wa.me/6281234567890" style="color:var(--teal)">+62-812-3456-7890</a></p>
+          <p style="color:#94a3b8;font-size:.9rem">Chat langsung dengan kami</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="background:#f8fafc;border-radius:14px;padding:24px">
+      <h2 style="margin-bottom:16px">Cabang Kami</h2>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+        <div style="background:#fff;padding:16px;border-radius:10px;border:1px solid #e2e8f0">
+          <strong>Jakarta (Pusat)</strong>
+          <p style="font-size:.85rem;color:#94a3b8;margin-top:4px">Jl. Sudirman 123</p>
+        </div>
+        <div style="background:#fff;padding:16px;border-radius:10px;border:1px solid #e2e8f0">
+          <strong>Surabaya</strong>
+          <p style="font-size:.85rem;color:#94a3b8;margin-top:4px">Jl. Pemuda 456</p>
+        </div>
+        <div style="background:#fff;padding:16px;border-radius:10px;border:1px solid #e2e8f0">
+          <strong>Bali</strong>
+          <p style="font-size:.85rem;color:#94a3b8;margin-top:4px">Jl. Raya Ubud 789</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="logo" style="color:#fff;margin-bottom:12px">Nusantara<span style="color:var(--teal)">Trip</span></div>
+        <p style="font-size:.82rem;line-height:1.7;margin-bottom:12px">Platform wisata Indonesia terpercaya sejak 2018.</p>
+        <div class="socials"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-facebook"></i></a><a href="#"><i class="fab fa-tiktok"></i></a><a href="#"><i class="fab fa-youtube"></i></a></div>
+      </div>
+      <div class="footer-col"><h5>Destinasi</h5><ul>
+        <li><a href="destinations.html">Semua Destinasi</a></li>
+        <li><a href="#">Wisata Bahari</a></li>
+        <li><a href="#">Wisata Budaya</a></li>
+      </ul></div>
+      <div class="footer-col"><h5>Paket</h5><ul>
+        <li><a href="packages.html">Semua Paket</a></li>
+        <li><a href="packages.html">Premium</a></li>
+        <li><a href="packages.html">Budget</a></li>
+      </ul></div>
+      <div class="footer-col"><h5>Info</h5><ul>
+        <li><a href="about.html">Tentang Kami</a></li>
+        <li><a href="contact.html">Kontak</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 NusantaraTrip. Bangga Produk Wisata Indonesia 🇮🇩</p></div>
+  </div>
+</footer>
+
+<div class="toast-c" id="toastC"></div>
+<script src="assets/js/data.js"></script>
+<script>
+function submitContact(e) {
+  e.preventDefault();
+  showToast('✓ Pesan Anda terkirim! Kami akan segera menghubungi Anda.', 'success');
+  setTimeout(() => e.target.reset(), 2000);
+}
+</script>
+</body></html>
